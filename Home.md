@@ -1,48 +1,48 @@
-h1. Octopus UPS Library
+### Octopus UPS Library
 
-{{toc}}
 
-h2. Purpose
+
+### Purpose
 
 The Octopus UPS library provides different classes to manage UPS systems. Currently, only the Tripp Lite SU1500RTXL2Ua is supported. New UPS systems may be added, only requirement is that they implement UPS interface. This becomes useful if a program is developed to manage different UPS systems. The program would not worry about specific methods to manage the different UPS because they can use the general UPS interface object to manage it.
 
-h1. Installation
+### Installation
 
-h2. Modifying the package
+### Modifying the package
 
-# Clone the repository.
-# Perform the modifications on the source code and document accordingly. Remember to implement the UPS interface if creating a new UPS type.
-# Create the class files using the provided scripts (only available for Linux). If the scripts cannot be used, keep same file structure and create the class files in separate @class@ directory.
-# Test the modifications by running a test program.
-# Create the JAR file (with provided script) and upload to Redmine project, under *Files*.
-# Update necessary documentation on Redmine project.
-# Be sure to tag this version via git (@git tag -a vx.y -m 'vx.y'@ where x is major version number and y is minor version number).
-# Update repository on Redmine (@git push origin master@ and also push tag information @git push --tags@).
+Clone the repository.
+Perform the modifications on the source code and document accordingly. Remember to implement the UPS interface if creating a new UPS type.
+Create the class files using the provided scripts (only available for Linux). If the scripts cannot be used, keep same file structure and create the class files in separate @class@ directory.
+Test the modifications by running a test program.
+Create the JAR file (with provided script) and upload to Redmine project, under *Files*.
+Update necessary documentation on Redmine project.
+Be sure to tag this version via git (@git tag -a vx.y -m 'vx.y'@ where x is major version number and y is minor version number).
+Update repository on Redmine (@git push origin master@ and also push tag information @git push --tags@).
 
-h2. Installing as a library
+### Installing as a library
 
-# Copy the JAR files from this project site on Redmine, under *Files*. There should be a total of 4 Java archive files: octopus-ups.jar, octopus-utils.jar, 
-# Copy the @javadoc@ directory, in case, program documentation is needed.
-# The Java JAR files must be in the classpath of the current program in order for the libraries to be used.
-# Test by instantiating a class from the octopus-ups library. If @ClassNotFoundException@ is thrown, then the JAR file is not part of the class path.
+Copy the JAR files from this project site on Redmine, under *Files*. There should be a total of 4 Java archive files: octopus-ups.jar, octopus-utils.jar, 
+Copy the @javadoc@ directory, in case, program documentation is needed.
+The Java JAR files must be in the classpath of the current program in order for the libraries to be used.
+Test by instantiating a class from the octopus-ups library. If @ClassNotFoundException@ is thrown, then the JAR file is not part of the class path.
 
-h1. Rebuilding the Package
+### Rebuilding the Package
 
-h2. Generating the Java class files
+### Generating the Java class files
 
 A script is available (for Linux OS) to generate the class files automatically. If running on a Windows OS the following parameters need to be defined when compiling the source files:<pre>
 javac -d /path/to/class -cp ... /path/to/src/*.java ...</pre>*NOTE:* The @octopus-utils.jar@ file must exist under the project @jar@ directory otherwise, source will not compile.
 The important attribute to note is the @-d@ flag, which defines where the class files will be generated. If developing on a Linux machine, run the script as follows:<pre>
 /bin/sh /usr/local/octopus-ups/generate_class</pre>
 
-h2. Generating the Javadoc files
+### Generating the Javadoc files
 
 A script is available (for Linux OS) to generate the javadoc files automatically. If running on a Windows OS the following command needs to be executed:<pre>
 javadoc -d /javadoc/path/ -sourcepath /src/path octopus.ups</pre>
 The @-d@ parameter defines the directory to create the javadoc files. The @-sourcepath@ flag defines the path to the source directory. If developing on a Linux machine, run the script as follows:<pre>
 /bin/sh /usr/local/octopus-ups/generate_javadoc</pre>
 
-h2. Generating the JAR files
+### Generating the JAR files
 
 A script is available (for Linux OS) to generate the JAR files automatically. If running on a Windows OS the following command needs to be executed:<pre>
 jar cvf octopus-ups.jar -C /path/to/class/dir octopus/</pre>
